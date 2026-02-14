@@ -13,6 +13,22 @@ interface MenuItem {
 
 const ADMIN_PASSWORD = 'toga2024'
 
+const theme = {
+  bg: '#0a0a0a',
+  bgCard: '#141414',
+  bgInput: '#1f1f1f',
+  primary: '#f97316',
+  primaryDark: '#ea580c',
+  secondary: '#22c55e',
+  text: '#fafafa',
+  textMuted: '#a1a1aa',
+  textDim: '#71717a',
+  border: '#27272a',
+  borderLight: '#3f3f46',
+  error: '#ef4444',
+  success: '#22c55e',
+}
+
 export default function AdminPage() {
   const [mounted, setMounted] = useState(false)
   const [password, setPassword] = useState('')
@@ -87,20 +103,20 @@ export default function AdminPage() {
 
   if (!mounted) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#1e3a5f' }}>
-        <p style={{ color: 'white' }}>Cargando...</p>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: theme.bg }}>
+        <p style={{ color: theme.textMuted }}>Cargando...</p>
       </div>
     )
   }
 
   if (!loggedIn) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%)' }}>
-        <div style={{ background: 'white', padding: 40, borderRadius: 16, boxShadow: '0 20px 60px rgba(0,0,0,0.3)', maxWidth: 400, width: '90%' }}>
-          <div style={{ textAlign: 'center', marginBottom: 30 }}>
-            <div style={{ fontSize: 48, marginBottom: 10 }}>🔐</div>
-            <h1 style={{ margin: 0, color: '#1e3a5f', fontSize: 24 }}>Panel de Administración</h1>
-            <p style={{ color: '#666', marginTop: 8 }}>HOSTAL TOGA</p>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: theme.bg, fontFamily: 'system-ui, -apple-system, sans-serif', padding: 20 }}>
+        <div style={{ background: theme.bgCard, padding: 40, borderRadius: 20, border: `1px solid ${theme.border}`, maxWidth: 380, width: '100%' }}>
+          <div style={{ textAlign: 'center', marginBottom: 32 }}>
+            <div style={{ width: 64, height: 64, borderRadius: 16, background: `linear-gradient(135deg, ${theme.primary}, ${theme.primaryDark})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, margin: '0 auto 16px' }}>🔐</div>
+            <h1 style={{ margin: 0, color: theme.text, fontSize: 22, fontWeight: 700 }}>Panel Admin</h1>
+            <p style={{ color: theme.textMuted, marginTop: 8, fontSize: 14 }}>HOSTAL TOGA</p>
           </div>
           
           <input
@@ -108,15 +124,18 @@ export default function AdminPage() {
             value={password}
             onChange={e => setPassword(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && handleLogin()}
-            placeholder="Introduce la contraseña"
+            placeholder="Contraseña"
             style={{
               width: '100%',
               padding: 16,
-              border: '2px solid #e2e8f0',
-              borderRadius: 8,
+              background: theme.bgInput,
+              border: `1px solid ${theme.border}`,
+              borderRadius: 12,
               fontSize: 16,
+              color: theme.text,
               boxSizing: 'border-box',
-              marginBottom: 16
+              marginBottom: 12,
+              outline: 'none'
             }}
           />
           
@@ -125,20 +144,21 @@ export default function AdminPage() {
             style={{
               width: '100%',
               padding: 16,
-              background: '#1e3a5f',
-              color: 'white',
+              background: theme.primary,
+              color: theme.text,
               border: 'none',
-              borderRadius: 8,
+              borderRadius: 12,
               fontSize: 16,
-              fontWeight: 'bold',
-              cursor: 'pointer'
+              fontWeight: 600,
+              cursor: 'pointer',
+              transition: 'background 0.2s'
             }}
           >
             Acceder
           </button>
           
-          <p style={{ textAlign: 'center', marginTop: 20, color: '#999', fontSize: 13 }}>
-            ¿Problemas? Contacta al desarrollador
+          <p style={{ textAlign: 'center', marginTop: 24, color: theme.textDim, fontSize: 12 }}>
+            Panel solo para administradores
           </p>
         </div>
       </div>
@@ -146,63 +166,55 @@ export default function AdminPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f8fafc' }}>
+    <div style={{ minHeight: '100vh', background: theme.bg, fontFamily: 'system-ui, -apple-system, sans-serif' }}>
       {/* Header */}
-      <div style={{ background: '#1e3a5f', color: 'white', padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <h1 style={{ margin: 0, fontSize: 20 }}>⚙️ Administración - HOSTAL TOGA</h1>
-        <button
-          onClick={() => setLoggedIn(false)}
-          style={{ background: 'rgba(255,255,255,0.2)', border: 'none', color: 'white', padding: '8px 16px', borderRadius: 6, cursor: 'pointer' }}
-        >
+      <header style={{ background: theme.bgCard, color: theme.text, padding: '16px 24px', borderBottom: `1px solid ${theme.border}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <h1 style={{ margin: 0, fontSize: 18, fontWeight: 600 }}>Administración</h1>
+        <button onClick={() => setLoggedIn(false)} style={{ background: 'none', border: `1px solid ${theme.border}`, color: theme.textMuted, padding: '8px 16px', borderRadius: 8, cursor: 'pointer', fontSize: 13 }}>
           Cerrar sesión
         </button>
-      </div>
+      </header>
 
-      <div style={{ padding: 20, maxWidth: 800, margin: '0 auto' }}>
+      <div style={{ padding: 24, maxWidth: 600, margin: '0 auto' }}>
         {/* Estado */}
-        <div style={{ background: '#ecfdf5', padding: 20, borderRadius: 12, border: '1px solid #10b981', marginBottom: 20 }}>
-          <h2 style={{ margin: '0 0 10px 0', color: '#065f46', fontSize: 18 }}>📊 Estado del Menú</h2>
+        <div style={{ background: theme.bgCard, padding: 20, borderRadius: 16, border: `1px solid ${theme.border}`, marginBottom: 20 }}>
+          <h2 style={{ margin: '0 0 12px 0', color: theme.text, fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 1 }}>Estado del menú</h2>
           {loading ? (
-            <p style={{ color: '#047857' }}>Cargando...</p>
+            <p style={{ color: theme.textMuted, margin: 0 }}>Cargando...</p>
           ) : (
-            <p style={{ color: '#047857', margin: 0 }}>
-              ✅ <strong>{menuData.length}</strong> productos cargados<br/>
-              📁 <strong>{categories.length}</strong> categorías: {categories.join(', ')}
-            </p>
+            <div style={{ display: 'flex', gap: 24 }}>
+              <div>
+                <div style={{ fontSize: 28, fontWeight: 700, color: theme.text }}>{menuData.length}</div>
+                <div style={{ fontSize: 12, color: theme.textMuted }}>Productos</div>
+              </div>
+              <div>
+                <div style={{ fontSize: 28, fontWeight: 700, color: theme.text }}>{categories.length}</div>
+                <div style={{ fontSize: 12, color: theme.textMuted }}>Categorías</div>
+              </div>
+            </div>
           )}
         </div>
 
-        {/* Subir Excel */}
-        <div style={{ background: 'white', padding: 24, borderRadius: 12, border: '1px solid #e2e8f0', marginBottom: 20 }}>
-          <h2 style={{ margin: '0 0 16px 0', color: '#1e3a5f', fontSize: 18 }}>📤 Actualizar Menú desde Excel</h2>
+        {/* Upload */}
+        <div style={{ background: theme.bgCard, padding: 24, borderRadius: 16, border: `1px solid ${theme.border}`, marginBottom: 20 }}>
+          <h2 style={{ margin: '0 0 16px 0', color: theme.text, fontSize: 16, fontWeight: 600 }}>Actualizar menú desde Excel</h2>
           
-          <p style={{ color: '#64748b', marginBottom: 20 }}>
-            Sube un archivo Excel (.xlsx) con el menú. El sistema detectará automáticamente las columnas.
-          </p>
-
           <label style={{
             display: 'block',
-            padding: 30,
-            border: '3px dashed #cbd5e1',
+            padding: 32,
+            border: `2px dashed ${theme.borderLight}`,
             borderRadius: 12,
             textAlign: 'center',
             cursor: uploading ? 'wait' : 'pointer',
-            background: uploading ? '#f8fafc' : '#fafafa',
-            transition: 'all 0.2s'
+            transition: 'border-color 0.2s'
           }}>
-            <input
-              type="file"
-              accept=".xlsx,.xls"
-              onChange={handleUpload}
-              disabled={uploading}
-              style={{ display: 'none' }}
-            />
-            <div style={{ fontSize: 48, marginBottom: 10 }}>📁</div>
+            <input type="file" accept=".xlsx,.xls" onChange={handleUpload} disabled={uploading} style={{ display: 'none' }} />
+            <div style={{ fontSize: 40, marginBottom: 12 }}>📁</div>
             {uploading ? (
-              <span style={{ color: '#64748b', fontSize: 16 }}>⏳ Procesando archivo...</span>
+              <span style={{ color: theme.textMuted, fontSize: 15 }}>Procesando archivo...</span>
             ) : (
-              <span style={{ color: '#1e3a5f', fontSize: 16 }}>
-                <strong>Click aquí</strong> para seleccionar archivo Excel
+              <span style={{ color: theme.text, fontSize: 15 }}>
+                <strong style={{ color: theme.primary }}>Click para seleccionar</strong> archivo Excel
               </span>
             )}
           </label>
@@ -210,46 +222,41 @@ export default function AdminPage() {
           {message && (
             <div style={{
               marginTop: 16,
-              padding: 16,
-              borderRadius: 8,
-              background: message.includes('✅') ? '#ecfdf5' : '#fef2f2',
-              color: message.includes('✅') ? '#065f46' : '#991b1b',
-              fontWeight: '500'
+              padding: 14,
+              borderRadius: 10,
+              background: message.includes('✅') ? 'rgba(34, 197, 94, 0.1)' : 'rgba(239, 68, 68, 0.1)',
+              color: message.includes('✅') ? theme.success : theme.error,
+              fontSize: 14,
+              fontWeight: 500
             }}>
               {message}
             </div>
           )}
         </div>
 
-        {/* Formato */}
-        <div style={{ background: '#fffbeb', padding: 20, borderRadius: 12, border: '1px solid #fbbf24', marginBottom: 20 }}>
-          <h2 style={{ margin: '0 0 12px 0', color: '#92400e', fontSize: 18 }}>📝 Formato del Excel</h2>
-          <p style={{ margin: '0 0 12px 0', color: '#78716c' }}>
-            El archivo debe tener estas columnas (el orden no importa, el sistema las detecta automáticamente):
-          </p>
-          <div style={{ background: 'white', padding: 16, borderRadius: 8, fontFamily: 'monospace', fontSize: 14 }}>
-            <div style={{ color: '#1e3a5f' }}>• <strong>categoria</strong> - Categoría (ej: HAMBURGUESAS, TAPAS)</div>
-            <div style={{ color: '#1e3a5f' }}>• <strong>nombre</strong> - Nombre del plato</div>
-            <div style={{ color: '#1e3a5f' }}>• <strong>precio</strong> - Precio en euros (ej: 10.50)</div>
-            <div style={{ color: '#1e3a5f' }}>• <strong>ingredientes</strong> - Ingredientes del plato</div>
-            <div style={{ color: '#1e3a5f' }}>• <strong>alergenos</strong> - Alérgenos o "Ninguno"</div>
+        {/* Format */}
+        <div style={{ background: theme.bgCard, padding: 20, borderRadius: 16, border: `1px solid ${theme.border}`, marginBottom: 20 }}>
+          <h2 style={{ margin: '0 0 12px 0', color: theme.text, fontSize: 14, fontWeight: 600 }}>Formato del Excel</h2>
+          <div style={{ display: 'grid', gap: 8, fontSize: 13 }}>
+            <div style={{ color: theme.textMuted }}><span style={{ color: theme.text }}>categoria</span> — HAMBURGUESAS, TAPAS...</div>
+            <div style={{ color: theme.textMuted }}><span style={{ color: theme.text }}>nombre</span> — Nombre del plato</div>
+            <div style={{ color: theme.textMuted }}><span style={{ color: theme.text }}>precio</span> — 10.50</div>
+            <div style={{ color: theme.textMuted }}><span style={{ color: theme.text }}>ingredientes</span> — Lista de ingredientes</div>
+            <div style={{ color: theme.textMuted }}><span style={{ color: theme.text }}>alergenos</span> — Lácteos, Gluten... o "Ninguno"</div>
           </div>
         </div>
 
-        {/* Advertencia */}
-        <div style={{ background: '#fef2f2', padding: 16, borderRadius: 12, border: '1px solid #fca5a5' }}>
-          <p style={{ margin: 0, color: '#991b1b', fontSize: 14 }}>
-            ⚠️ <strong>Importante:</strong> Al subir un nuevo Excel se eliminarán todos los productos anteriores y se reemplazarán con los nuevos del archivo.
+        {/* Warning */}
+        <div style={{ padding: 16, borderRadius: 12, background: 'rgba(239, 68, 68, 0.1)', border: `1px solid rgba(239, 68, 68, 0.3)` }}>
+          <p style={{ margin: 0, color: theme.error, fontSize: 13 }}>
+            ⚠️ Al subir un Excel se reemplazará todo el menú anterior.
           </p>
         </div>
 
-        {/* Link a la app */}
-        <div style={{ marginTop: 20, textAlign: 'center' }}>
-          <a
-            href="/"
-            style={{ color: '#1e3a5f', textDecoration: 'underline', fontSize: 14 }}
-          >
-            ← Volver a la aplicación principal
+        {/* Link */}
+        <div style={{ marginTop: 24, textAlign: 'center' }}>
+          <a href="/" style={{ color: theme.textMuted, textDecoration: 'none', fontSize: 14, borderBottom: `1px solid ${theme.border}` }}>
+            ← Volver a la app
           </a>
         </div>
       </div>
