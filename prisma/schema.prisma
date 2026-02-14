@@ -3,21 +3,21 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
 model Reservation {
-  id          String   @id @default(cuid())
-  name        String
-  phone       String
-  date        String
-  time        String
-  people      Int
-  notes       String?
-  status      String   @default("pending")
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  date      String
+  time      String
+  people    Int
+  notes     String?
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Order {
@@ -30,5 +30,25 @@ model Order {
   status      String   @default("pending")
   notes       String?
   createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model MenuItem {
+  id          String   @id @default(cuid())
+  categoria   String
+  nombre      String
+  precio      Float
+  ingredientes String
+  alergenos   String
+  activo      Boolean  @default(true)
+  orden       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Config {
+  id          String   @id @default(cuid())
+  clave       String   @unique
+  valor       String
   updatedAt   DateTime @updatedAt
 }

@@ -3,6 +3,8 @@
 export const restaurantInfo = {
   name: "HOSTAL TOGA",
   whatsapp: "+34626063608", // Solo WhatsApp, no llamadas
+  phone: "964612548", // Teléfono fijo para llamadas de voz
+  email: "hostaltoga@outlook.es",
   address: "Calle Mártires, 6, Toga, Castellón, España",
   location: {
     town: "Toga",

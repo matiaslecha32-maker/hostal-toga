@@ -1,0 +1,8 @@
+-- Prisma Migrate Lock File v1
+-- Read more about the lock file: https://pris.ly/cli/migrate-lock
+
+-- Provider
+provider = "postgresql"
+
+-- Prisma Migrate Lock File v2
+-- Read more about the lock file: https://pris.ly/cli/migrate-lock
